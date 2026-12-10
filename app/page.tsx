@@ -16,7 +16,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function generate(mode: "explain" | "simpler" | "example" | "quiz" = "explain") {
+  async function generate(mode: "explain" | "simpler" | "example" | "quiz" | "deeper" = "explain") {
     if (topic.trim().length < 2) {
       setError("Enter a topic with at least 2 characters.");
       return;
@@ -127,6 +127,8 @@ export default function Home() {
         <ExplanationView
           explanation={explanation}
           level={level}
+          topic={topic}
+          subject={subject}
           onAction={(mode) => void generate(mode)}
           busy={loading}
         />
